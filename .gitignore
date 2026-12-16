@@ -1,0 +1,8 @@
+.venv/
+venv/
+buildenv/
+.buildozer/
+bin/
+__pycache__/
+*.pyc
+build.log
