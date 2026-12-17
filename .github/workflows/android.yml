@@ -9,12 +9,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+
     env:
       ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
       ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
 
     steps:
-      - name: Checkout project
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -28,29 +29,40 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Linux dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev
-
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          packages: 'platform-tools'
 
-      - name: Verify Android SDK
+      - name: Fix SDK paths and install packages
         run: |
-          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          test -x "$ANDROID_HOME/build-tools/35.0.0/aidl"
+          set -eux
+
+          mkdir -p "$ANDROID_HOME/tools/bin"
+
+          SDKMANAGER="$(command -v sdkmanager)"
+
+          echo "Found sdkmanager: $SDKMANAGER"
+
+          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
+
+          "$ANDROID_HOME/tools/bin/sdkmanager" \
+            --sdk_root="$ANDROID_HOME" \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;35.0.0"
+
+          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
 
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
-          pip install buildozer==1.5.0 cython==0.29.36
+          python -m pip install buildozer==1.6.0 Cython==0.29.36
 
-      - name: Build APK
-        run: buildozer -v android debug
+      - name: Build PRADIP AI APK
+        run: |
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
