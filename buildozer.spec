@@ -499,7 +499,7 @@ warn_on_root = 1
 # Android build settings
 android.api = 35
 android.build_tools_version = 35.0.0
-android.skip_update = True
+android.skip_update = False
 android.minapi = 23
 android.ndk = 28c
 p4a.branch = develop
