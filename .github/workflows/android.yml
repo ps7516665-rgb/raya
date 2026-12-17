@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
+      ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
 
     steps:
       - name: Checkout project
@@ -25,7 +28,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install dependencies
+      - name: Install Linux dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev
@@ -36,14 +39,11 @@ jobs:
           accept-android-sdk-licenses: true
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
-      - name: Accept Android SDK Licenses
+      - name: Verify Android SDK
         run: |
-          yes | sdkmanager --licenses
-
-      - name: Install stable SDK
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aidl"
+          "$ANDROID_HOME/build-tools/35.0.0/aidl" --version
 
       - name: Install Buildozer
         run: |
