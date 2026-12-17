@@ -497,7 +497,7 @@ warn_on_root = 1
 #   Environment variable overrides have priority over profile overrides.
 
 # Android build settings
-android.api = 36
+android.api = 35
 android.build_tools_version = 35.0.0
 android.skip_update = True
 android.minapi = 23
