@@ -55,6 +55,17 @@ jobs:
 
           test -x "$ANDROID_HOME/tools/bin/sdkmanager"
 
+          # Buildozer এবং python-for-android-এর PATH ঠিক করা
+          echo "$ANDROID_HOME/tools/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/cmdline-tools/22.0/bin" >> "$GITHUB_PATH"
+
+          export PATH="$ANDROID_HOME/tools/bin:$ANDROID_HOME/cmdline-tools/22.0/bin:$PATH"
+
+          echo "Checking Android SDK tools..."
+          command -v sdkmanager
+          "$ANDROID_HOME/tools/bin/sdkmanager" --version
+          ls -l "$ANDROID_HOME/tools/bin/sdkmanager"
+
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip
