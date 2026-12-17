@@ -50,7 +50,7 @@ jobs:
           "$ANDROID_HOME/tools/bin/sdkmanager" \
             --sdk_root="$ANDROID_HOME" \
             "platform-tools" \
-            "platforms;android-36" \
+            "platforms;android-35" \
             "build-tools;35.0.0"
 
           test -x "$ANDROID_HOME/tools/bin/sdkmanager"

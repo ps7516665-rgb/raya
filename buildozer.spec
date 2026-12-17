@@ -430,6 +430,15 @@ ios.codesign.allowed = false
 #ios.manifest.full_size_image_url =
 
 
+# Android build settings
+android.api = 35
+android.build_tools_version = 35.0.0
+android.skip_update = True
+android.minapi = 23
+android.ndk = 28c
+p4a.branch = develop
+android.permissions = INTERNET,RECORD_AUDIO
+
 [buildozer]
 
 # (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
@@ -497,10 +506,3 @@ warn_on_root = 1
 #   Environment variable overrides have priority over profile overrides.
 
 # Android build settings
-android.api = 35
-android.build_tools_version = 35.0.0
-android.skip_update = True
-android.minapi = 23
-android.ndk = 28c
-p4a.branch = develop
-android.permissions = INTERNET,RECORD_AUDIO
