@@ -75,7 +75,7 @@ jobs:
       - name: Install Autotools and Libtool
         run: |
           sudo apt-get update
-          sudo apt-get install -y autoconf automake libtool libtool-bin m4 pkg-config
+          sudo apt-get install -y autoconf automake libtool libtool-bin libltdl-dev m4 pkg-config
 
       - name: Build PRADIP AI APK
         run: |
