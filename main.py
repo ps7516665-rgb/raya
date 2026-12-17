@@ -20,6 +20,8 @@ Window.clearcolor = (0.035, 0.045, 0.09, 1)
 MODEL = "gemini-2.5-flash"
 
 
+GEMINI_API_KEY = 'cd /root/pradip-ai'
+
 class RiyaApp(App):
 
     def build(self):
@@ -59,15 +61,6 @@ class RiyaApp(App):
             "নমস্কার! আমি রিয়া। তোমার AI বন্ধু। আমাকে কিছু জিজ্ঞাসা করো।"
         )
 
-        self.key_input = TextInput(
-            hint_text="Gemini API Key এখানে দাও",
-            password=True,
-            multiline=False,
-            size_hint_y=None,
-            height=dp(48),
-            padding=dp(12)
-        )
-        root.add_widget(self.key_input)
 
         self.message_input = TextInput(
             hint_text="রিয়াকে বাংলায় কিছু লেখো...",
@@ -128,11 +121,7 @@ class RiyaApp(App):
 
     def send_message(self, instance):
         message = self.message_input.text.strip()
-        api_key = self.key_input.text.strip()
-
-        if not api_key:
-            self.status.text = "Gemini API Key দিতে হবে।"
-            return
+        api_key = GEMINI_API_KEY
 
         if not message:
             self.status.text = "আগে একটি মেসেজ লেখো।"
