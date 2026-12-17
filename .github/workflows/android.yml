@@ -60,6 +60,15 @@ jobs:
           TARGET="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$(dirname "$TARGET")"
           ln -sfn "$SDK" "$TARGET"
+
+          SDKMANAGER="$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+
+          mkdir -p "$SDK/tools/bin"
+          printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$SDKMANAGER" > "$SDK/tools/bin/sdkmanager"
+          chmod +x "$SDK/tools/bin/sdkmanager"
+
+          test -x "$SDK/tools/bin/sdkmanager"
           test -x "$SDK/build-tools/35.0.0/aidl"
           test -x "$SDK/platform-tools/adb"
 
