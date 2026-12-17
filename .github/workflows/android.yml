@@ -53,6 +53,16 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer==1.6.0 Cython==0.29.36
 
+      - name: Connect Android SDK to Buildozer
+        run: |
+          set -eux
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          TARGET="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$(dirname "$TARGET")"
+          ln -sfn "$SDK" "$TARGET"
+          test -x "$SDK/build-tools/35.0.0/aidl"
+          test -x "$SDK/platform-tools/adb"
+
       - name: Build PRADIP AI APK
         run: |
           buildozer -v android debug
