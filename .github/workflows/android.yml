@@ -36,6 +36,10 @@ jobs:
           accept-android-sdk-licenses: true
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | sdkmanager --licenses
+
       - name: Install stable SDK
         run: |
           yes | sdkmanager --licenses
