@@ -18,7 +18,7 @@ package.domain = org.pradip
 source.dir = .
 
 # (list) Source files to include (leave empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas
+source.include_exts = py,png,jpg,kv,atlas,ttf
 
 # (list) List of inclusions using pattern matching
 #source.include_patterns = assets/*,images/*.png
@@ -434,7 +434,7 @@ ios.codesign.allowed = false
 android.api = 35
 android.build_tools_version = 35.0.0
 android.skip_update = True
-android.minapi = 28
+android.minapi = 23
 android.ndk = 28c
 p4a.branch = develop
 android.permissions = INTERNET,RECORD_AUDIO
