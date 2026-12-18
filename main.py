@@ -51,7 +51,7 @@ class RiyaApp(App):
         )
 
         root.add_widget(BLabel(
-            text="[b]PRADIP AI[/b]\n[color=ff80c0]RIYA - তোমার AI বন্ধু[/color]",
+            text="[b]PRADIP AI[/b]\n[color=ff80c0]RIYA - YOUR AI FRIEND[/color]",
             markup=True,
             font_size="24sp",
             size_hint_y=None,
@@ -72,11 +72,11 @@ class RiyaApp(App):
 
         self.add_message(
             "RIYA",
-            "নমস্কার! আমি রিয়া। তোমার AI বন্ধু। আমাকে কিছু জিজ্ঞাসা করো।"
+            "নমস্কার! আমি রিয়া। YOUR AI FRIEND। আমাকে কিছু জিজ্ঞাসা করো।"
         )
 
         self.message_input = TextInput(
-            hint_text="এখানে বাংলায় মেসেজ লেখো...",
+            hint_text="Type your message here...",
             font_name="Bangla",
             font_size="17sp",
             multiline=True,
@@ -87,7 +87,7 @@ class RiyaApp(App):
         root.add_widget(self.message_input)
 
         self.status = BLabel(
-            text="RIYA প্রস্তুত",
+            text="RIYA IS READY",
             size_hint_y=None,
             height=dp(28)
         )
@@ -100,7 +100,7 @@ class RiyaApp(App):
         )
 
         self.key_input = TextInput(
-            hint_text="Gemini API Key এখানে বসাও",
+            hint_text="ENTER GEMINI API KEY",
             font_name="Bangla",
             multiline=False,
             password=True
@@ -192,7 +192,7 @@ class RiyaApp(App):
             "parts": [{"text": message}]
         })
 
-        self.status.text = "RIYA উত্তর তৈরি করছে..."
+        self.status.text = "RIYA IS THINKING..."
 
         threading.Thread(
             target=self.ask_ai,
@@ -211,9 +211,9 @@ class RiyaApp(App):
                 "system_instruction": {
                     "parts": [{
                         "text": (
-                            "তোমার নাম RIYA। তুমি PRADIP AI-এর "
-                            "বন্ধুসুলভ বাংলা AI সহকারী। "
-                            "সহজ, পরিষ্কার ও সুন্দর বাংলায় উত্তর দেবে।"
+                            "Your name is RIYA. You are PRADIP AI's "
+                            "friendly AI assistant. "
+                            "Reply in simple, clear English."
                         )
                     }]
                 },
@@ -239,7 +239,7 @@ class RiyaApp(App):
             ).strip()
 
             if not answer:
-                raise ValueError("RIYA কোনো উত্তর পায়নি।")
+                raise ValueError("RIYA returned no answer.")
 
             self.history.append({
                 "role": "model",
@@ -258,7 +258,7 @@ class RiyaApp(App):
 
     def show_answer(self, answer):
         self.add_message("RIYA", answer)
-        self.status.text = "RIYA উত্তর দিয়েছে।"
+        self.status.text = "RIYA HAS REPLIED."
 
         try:
             speak(answer)
@@ -267,12 +267,12 @@ class RiyaApp(App):
 
     def show_error(self, error):
         self.status.text = "সংযোগে সমস্যা হয়েছে।"
-        self.add_message("RIYA", "সমস্যা: " + error)
+        self.add_message("RIYA", "ERROR: " + error)
 
     def clear_chat(self, instance):
         self.chat.clear_widgets()
         self.history = []
-        self.add_message("RIYA", "আবার কথা শুরু করি!")
+        self.add_message("RIYA", "LET'S START AGAIN!")
         self.status.text = "চ্যাট পরিষ্কার হয়েছে।"
 
 
