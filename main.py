@@ -72,7 +72,7 @@ class RiyaApp(App):
 
         self.add_message(
             "RIYA",
-            "নমস্কার! আমি রিয়া। YOUR AI FRIEND। আমাকে কিছু জিজ্ঞাসা করো।"
+            "Hello! I am RIYA. YOUR AI FRIEND. Ask me anything."
         )
 
         self.message_input = TextInput(
@@ -165,18 +165,18 @@ class RiyaApp(App):
         key = self.key_input.text.strip()
 
         if not key:
-            self.status.text = "আগে API Key বসাও।"
+            self.status.text = "Please enter your API Key first."
             return
 
         self.api_file.write_text(key)
-        self.status.text = "Gemini API Key সেভ হয়েছে।"
+        self.status.text = "Gemini API Key saved successfully."
 
     def send_message(self, instance):
         message = self.message_input.text.strip()
         key = self.key_input.text.strip()
 
         if not message:
-            self.status.text = "আগে মেসেজ লেখো।"
+            self.status.text = "Please type a message first."
             return
 
         if not key:
