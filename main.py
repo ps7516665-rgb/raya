@@ -180,12 +180,12 @@ class RiyaApp(App):
             return
 
         if not key:
-            self.status.text = "আগে Gemini API Key বসাও।"
+            self.status.text = "Please enter your Gemini API Key first."
             return
 
         self.api_file.write_text(key)
         self.message_input.text = ""
-        self.add_message("তুমি", message)
+        self.add_message("YOU", message)
 
         self.history.append({
             "role": "user",
@@ -266,14 +266,14 @@ class RiyaApp(App):
             pass
 
     def show_error(self, error):
-        self.status.text = "সংযোগে সমস্যা হয়েছে।"
+        self.status.text = "CONNECTION ERROR."
         self.add_message("RIYA", "ERROR: " + error)
 
     def clear_chat(self, instance):
         self.chat.clear_widgets()
         self.history = []
         self.add_message("RIYA", "LET'S START AGAIN!")
-        self.status.text = "চ্যাট পরিষ্কার হয়েছে।"
+        self.status.text = "CHAT CLEARED."
 
 
 if __name__ == "__main__":
