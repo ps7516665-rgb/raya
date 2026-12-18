@@ -41,6 +41,10 @@ jobs:
         run: |
           mkdir -p "$HOME/.buildozer/android/platform"
           ln -sfn "$ANDROID_HOME" "$HOME/.buildozer/android/platform/android-sdk"
+          SDKMANAGER="$(command -v sdkmanager)"
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sfn "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
+          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
           test -x "$HOME/.buildozer/android/platform/android-sdk/build-tools/35.0.0/aidl"
 
       - name: Build APK
