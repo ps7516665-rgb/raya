@@ -17,7 +17,7 @@ from kivy.uix.scrollview import ScrollView
 
 from riya_voice import speak
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 FONT = str(Path(__file__).parent / "assets" / "bengali.ttf")
 
 LabelBase.register(name="Bangla", fn_regular=FONT)
