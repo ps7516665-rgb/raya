@@ -42,7 +42,6 @@ jobs:
           mkdir -p "$HOME/.buildozer/android/platform"
           ln -sfn "$ANDROID_HOME" "$HOME/.buildozer/android/platform/android-sdk"
           test -x "$HOME/.buildozer/android/platform/android-sdk/build-tools/35.0.0/aidl"
-          "$HOME/.buildozer/android/platform/android-sdk/build-tools/35.0.0/aidl" --version
 
       - name: Build APK
         run: buildozer -v android debug
