@@ -34,6 +34,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer==1.6.0 Cython==0.29.36
 
+
+      - name: Install Android SDK Build Tools
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKMANAGER=$(find "$SDK" -type f -name sdkmanager | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: sdkmanager not found"
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          ls -l "$SDK/build-tools/35.0.0/aidl"
+
       - name: Build APK
         run: buildozer -v android debug
 
